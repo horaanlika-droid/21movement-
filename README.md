@@ -10,6 +10,13 @@ larger projects — a street rebuild, a school roof, a construction site — pub
 with a budget, an open tender and milestone escrow, then split into quest-sized
 pieces.
 
+**Live site:** [horaanlika-droid.github.io/21movement-](https://horaanlika-droid.github.io/21movement-/)
+— the app opens at `/`, and the grant landing is available at
+[`/landing.html`](https://horaanlika-droid.github.io/21movement-/landing.html).
+Every push to `main` publishes the static site through
+[`.github/workflows/pages.yml`](.github/workflows/pages.yml); the workflow can
+also be started manually from the Actions tab.
+
 The campaign is the number itself. It cannot be banned, copyrighted or translated,
 and it looks best when it is amateur: chalk on asphalt, a sticker on a broken
 bench, a construction hoarding, a six-second TikTok. The goal is for 21 to become
