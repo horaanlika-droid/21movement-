@@ -3,10 +3,6 @@ name: pages
 on:
   push:
     branches: [main]
-    paths:
-      - "docs/**"
-      - ".github/workflows/pages.yml"
-      - "index.html"
   workflow_dispatch:
 
 permissions:
@@ -27,28 +23,16 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      # Ask GitHub to switch Pages on for this repo (enablement: true). The
-      # workflow token is allowed to do that only on some repositories, so a
-      # failure here is not an error in the site: it means Pages is off and has
-      # to be enabled once by hand —
-      #   Settings -> Pages -> Build and deployment -> Source: GitHub Actions.
-      # The run still goes green and leaves that instruction as a warning.
+      # Enables Pages when possible. If this step fails, open
+      # Settings -> Pages -> Build and deployment and select "GitHub Actions".
       - id: pages
         uses: actions/configure-pages@v6
-        continue-on-error: true
         with:
           enablement: true
 
-      - name: Pages is off
-        if: steps.pages.outcome != 'success'
-        run: |
-          echo "::warning title=Actions deploy skipped::The site is already served by the branch deployment — the root index.html redirects to docs/, nothing is wrong with docs/. To deploy from this workflow instead: Settings → Pages → Build and deployment → Source: GitHub Actions, then re-run this workflow (Actions → pages → Re-run jobs)."
-
       - uses: actions/upload-pages-artifact@v5
-        if: steps.pages.outcome == 'success'
         with:
           path: .
 
       - id: deployment
-        if: steps.pages.outcome == 'success'
         uses: actions/deploy-pages@v5
